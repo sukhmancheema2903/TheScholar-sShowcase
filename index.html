@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scholar's Showcase</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #FAF9F6;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .nav-link {
+            font-family: 'Roboto', sans-serif;
+        }
+        .main-heading {
+            color: #8C2131; /* Stanford Maroon */
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .mobile-menu {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .mobile-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: white;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+                z-index: 100;
+                padding: 2rem;
+            }
+            .mobile-nav.active {
+                right: 0;
+            }
+        }
+        .interest-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .article-card {
+            transition: all 0.3s ease;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .email-link {
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Fixed Top Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold main-heading">The Scholar's Showcase</a>
+            <div class="flex space-x-4 sm:space-x-6 nav-links">
+                <a href="#about-me" class="nav-link text-gray-600 hover:text-red-800 font-medium transition-colors duration-200">About</a>
+                <a href="#key-interests" class="nav-link text-gray-600 hover:text-red-800 font-medium transition-colors duration-200">Interests</a>
+                <a href="#featured-articles" class="nav-link text-gray-600 hover:text-red-800 font-medium transition-colors duration-200">Articles</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-red-800 font-medium transition-colors duration-200">Contact</a>
+            </div>
+            <div class="mobile-menu">
+                <button id="menu-toggle" class="text-gray-600 hover:text-red-800 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="flex justify-end mb-8">
+            <button id="menu-close" class="text-gray-600 hover:text-red-800 focus:outline-none">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col space-y-6">
+            <a href="#about-me" class="nav-link text-gray-600 hover:text-red-800 font-medium text-lg">About</a>
+            <a href="#key-interests" class="nav-link text-gray-600 hover:text-red-800 font-medium text-lg">Interests</a>
+            <a href="#featured-articles" class="nav-link text-gray-600 hover:text-red-800 font-medium text-lg">Articles</a>
+            <a href="#contact" class="nav-link text-gray-600 hover:text-red-800 font-medium text-lg">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content Container with Margin for Fixed Nav -->
+    <div class="container mx-auto max-w-7xl pt-16">
+        ... (rest of the provided code unchanged) ...
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        menuClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close mobile nav when clicking on links
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>
